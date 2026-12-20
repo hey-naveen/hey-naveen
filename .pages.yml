@@ -1,0 +1,57 @@
+
+media:
+  input: images/articles
+  output: /images/articles
+
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: articles/posts
+    filename: "{primary}.md"
+
+    view:
+      primary: title
+      fields: [title, category, date, draft]
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: title
+        label: Article Title
+        type: string
+        required: true
+
+      - name: description
+        label: Short Description
+        type: text
+
+      - name: category
+        label: Category
+        type: select
+        options:
+          values:
+            - Digital Design
+            - ASIC Design
+            - Hardware Accelerators
+            - Embedded Systems
+            - Learning Journey
+
+      - name: date
+        label: Publication Date
+        type: date
+        required: true
+
+      - name: cover
+        label: Cover Image
+        type: image
+
+      - name: draft
+        label: Draft
+        type: boolean
+        default: true
+
+      - name: body
+        label: Article Content
+        type: rich-text
